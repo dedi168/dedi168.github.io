@@ -476,34 +476,43 @@
                 submitBtn.disabled = false;
             }
         });
+ 
+       // 2. Mengambil Data Riwayat & Summary
+async function loadHistory() {
+    const tbody = document.getElementById('historyTableBody');
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Memuat data...</td></tr>';
 
-        // 2. Mengambil Data Riwayat & Summary
-        async function loadHistory() {
-            const tbody = document.getElementById('historyTableBody');
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Memuat data...</td></tr>';
+    try {
+        const response = await fetch(SCRIPT_URL);
+        const result = await response.json();
 
-            try {
-                const response = await fetch(SCRIPT_URL);
-                const result = await response.json();
+        if (result.status === 'success') {
+            allTransactions = result.data;
 
-                if (result.status === 'success') {
-                    allTransactions = result.data;
-
-                    // Update Ringkasan
-                    if (result.summary) {
-                        document.getElementById('summaryPemasukan').innerText = formatRp(result.summary.totalPemasukan);
-                        document.getElementById('summaryPengeluaran').innerText = formatRp(result.summary.totalPengeluaran);
-                        document.getElementById('summarySaldo').innerText = formatRp(result.summary.saldoBersih);
-                    }
-
-                    renderTable();
-                } else {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: red;">Gagal memuat data</td></tr>';
-                }
-            } catch (error) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: red;">Terjadi kesalahan koneksi</td></tr>';
+            // Update Ringkasan
+            if (result.summary) {
+                document.getElementById('summaryPemasukan').innerText = formatRp(result.summary.totalPemasukan);
+                document.getElementById('summaryPengeluaran').innerText = formatRp(result.summary.totalPengeluaran);
+                
+                // --- UBAH BARIS INI ---
+                // Menggunakan totalSaldoKeseluruhan dari semua bulan, 
+                // fallback ke saldoBersih biasa jika properti baru belum ada di Apps Script
+                const saldoFinal = result.summary.totalSaldoKeseluruhan !== undefined 
+                    ? result.summary.totalSaldoKeseluruhan 
+                    : result.summary.saldoBersih;
+                
+                document.getElementById('summarySaldo').innerText = formatRp(saldoFinal);
+                // ----------------------
             }
+
+            renderTable();
+        } else {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: red;">Gagal memuat data</td></tr>';
         }
+    } catch (error) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: red;">Terjadi kesalahan koneksi</td></tr>';
+    }
+}
 
         // 3. Render Tabel (Maks 10 Data per Halaman)
         function renderTable() {
