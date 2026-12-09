@@ -1,204 +1,849 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>---</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-  
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub Tautan — Portal Direktori & Kumpulan Link Cepat</title>
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 15px;
-      color: #333;
-      overflow-x: hidden;
-    }
+  <!-- Memuat font Inter dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    .card {
-      background: rgba(255, 255, 255, 0.95);
-      padding: 2.5rem 1.5rem;
-      border-radius: 20px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-      text-align: center;
-      width: 100%;
-      max-width: 480px;
-      position: relative;
-      margin: auto;
-    }
-
-    .heart-icon {
-      font-size: clamp(2.5rem, 8vw, 4rem);
-      margin-bottom: 10px;
-      animation: pulse 1.5s infinite;
-    }
-
-    h1 {
-      font-family: 'Dancing Script', cursive;
-      font-size: clamp(2rem, 7vw, 3rem);
-      color: #e63946;
-      margin-bottom: 15px;
-      line-height: 1.2;
-    }
-
-    p {
-      font-size: clamp(0.9rem, 3.5vw, 1.05rem);
-      color: #555;
-      line-height: 1.6;
-      margin-bottom: 25px;
-    }
-
-    .btn-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 15px;
-      min-height: 70px;
-      position: relative;
-      width: 100%;
-    }
-
-    button {
-      padding: 12px 24px;
-      font-size: clamp(0.85rem, 3vw, 1rem);
-      font-weight: 600;
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: transform 0.2s, background-color 0.2s;
-      white-space: nowrap;
-    }
-
-    #btn-yes {
-      background-color: #e63946;
-      color: white;
-      box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
-      z-index: 2;
-    }
-
-    #btn-yes:hover {
-      transform: scale(1.08);
-      background-color: #d62828;
-    }
-
-    #btn-no {
-      background-color: #6c757d;
-      color: white;
-      position: absolute;
-      z-index: 1;
-      transition: left 0.15s ease, top 0.15s ease;
-    }
-
-    .success-message {
-      display: none;
-    }
-
-    .success-message h2 {
-      font-family: 'Dancing Script', cursive;
-      font-size: clamp(2.2rem, 8vw, 3.2rem);
-      color: #e63946;
-      margin-bottom: 15px;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.15); }
-      100% { transform: scale(1); }
-    }
-  </style>
+  <!-- Memuat Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body>
 
-  <div class="card">
-    <div id="proposal-content">
-      <div class="heart-icon">💖</div>
-      <h1>Will You Marry Me?</h1>
-      <p>
-        Sejak pertama kali bertemu denganmu, aku tahu hidupku tidak akan pernah sama lagi. 
-        Kamu adalah alasan aku tersenyum setiap hari. Maukah kamu melangkah ke jenjang berikutnya denganku?
-      </p>
-      <div class="btn-container" id="btn-container">
-        <button id="btn-yes">Ya, Aku Mau! 💍</button> 
-      </div>
-      <div class="btn-container" id="btn-container"> 
-        <button id="btn-no">Enggak Mau 😜</button>
-      </div>
-    </div>
+<body
+  class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-700">
 
-    <div id="success-message" class="success-message">
-      <div class="heart-icon">💍✨</div>
-      <h2>She Said Yes!</h2>
-      <p>
-        Terima kasih sudah memilihku! Mengalihkan kamu ke WhatsApp untuk mengirim pesan balasan... ❤️
-      </p>
+  <!-- Dekorasi latar belakang lembut -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div
+      class="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-gradient-to-tr from-indigo-200/40 via-sky-200/30 to-purple-200/30 blur-3xl">
     </div>
   </div>
 
+  <!-- Bagian Header / Hero -->
+  <header class="pt-10 pb-6 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Badge Status -->
+      <div
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/80 shadow-sm text-xs font-medium text-slate-600 mb-5">
+        <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Portal Direktori</span>
+      </div>
+
+      <!-- Judul Utama -->
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900">
+        Hub Tautan <span
+          class="bg-gradient-to-r from-indigo-600 via-blue-600 to-violet-600 bg-clip-text text-transparent">Serbaguna</span>
+      </h1>
+
+      <!-- Deskripsi Singkat -->
+      <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        Akses cepat berbagai situs pilihan untuk belajar, hiburan, alat produktivitas, hingga berita terkini. Cari
+        tautan, saring berdasarkan kategori, atau tambahkan tautan favoritmu sendiri.
+      </p>
+
+      <!-- Tombol Aksi Cepat -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" id="toggleAddFormBtn" aria-expanded="false" aria-controls="addLinkSection"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm shadow-indigo-600/20 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Tambah Tautan Baru</span>
+        </button>
+
+        <button type="button" id="resetDefaultBtn"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-700 border border-slate-200 text-sm font-medium shadow-xs transition cursor-pointer"
+          title="Kembalikan daftar tautan ke bawaan awal">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Reset Bawaan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="max-w-4xl mx-auto space-y-6">
+
+      <!-- Notifikasi / Pesan Status (Pengganti alert()) -->
+      <div id="feedbackBanner"
+        class="hidden rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 transition-all"
+        role="status" aria-live="polite">
+        <div class="flex items-center gap-2.5">
+          <span id="feedbackIcon" class="shrink-0"></span>
+          <span id="feedbackText"></span>
+        </div>
+        <button type="button" id="closeFeedbackBtn"
+          class="text-current/70 hover:text-current p-1 rounded-lg transition cursor-pointer" aria-label="Tutup pesan">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form Tambah Tautan Baru (Disimpan ke localStorage) -->
+      <section id="addLinkSection" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-md p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Tambah Tautan ke Hub</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tautan akan disimpan secara lokal di browser kamu
+              menggunakan penyimpanan lokal.</p>
+          </div>
+          <button type="button" id="cancelAddFormBtn"
+            class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+            aria-label="Tutup form">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="addLinkForm" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Input Judul -->
+            <div>
+              <label for="linkTitle" class="block text-sm font-medium text-slate-700 mb-1.5">
+                Judul Tautan <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="linkTitle" name="title" required maxlength="80" placeholder="Contoh: MDN Web Docs"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition" />
+            </div>
+
+            <!-- Input Kategori -->
+            <div>
+              <label for="linkCategory" class="block text-sm font-medium text-slate-700 mb-1.5">
+                Kategori <span class="text-rose-500">*</span>
+              </label>
+              <select id="linkCategory" name="category" required
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition cursor-pointer">
+                <option value="dts">DTS</option>
+                <option value="pribadi">Pribadi</option>
+                <option value="Alat/Tools">Alat/Tools</option>
+                <option value="Berita">Berita</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Input URL -->
+          <div>
+            <label for="linkUrl" class="block text-sm font-medium text-slate-700 mb-1.5">
+              Alamat URL Website <span class="text-rose-500">*</span>
+            </label>
+            <input type="url" id="linkUrl" name="url" required
+              placeholder="https://developer.mozilla.org atau developer.mozilla.org"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition" />
+            <p class="text-xs text-slate-400 mt-1">Jika lupa menuliskan <code>https://</code>, sistem akan
+              menambahkannya otomatis.</p>
+          </div>
+
+          <!-- Input Deskripsi Singkat -->
+          <div>
+            <label for="linkDescription" class="block text-sm font-medium text-slate-700 mb-1.5">
+              Deskripsi Singkat <span class="text-rose-500">*</span>
+            </label>
+            <textarea id="linkDescription" name="description" rows="2" required maxlength="180"
+              placeholder="Jelaskan secara singkat manfaat atau isi dari website ini..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition resize-none"></textarea>
+          </div>
+
+          <!-- Tombol Submit -->
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-2">
+            <button type="button" id="cancelAddFormBtnBottom"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition cursor-pointer">
+              Batal
+            </button>
+            <button type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm shadow-indigo-600/20 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Simpan Tautan</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Panel Pencarian & Filter Kategori -->
+      <section class="bg-white/90 backdrop-blur rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-4">
+        <!-- Kolom Pencarian -->
+        <div class="relative">
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+          <input type="search" id="searchInput" placeholder="Cari judul, deskripsi, atau alamat website..."
+            aria-label="Cari tautan"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-11 pr-10 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition" />
+          <button type="button" id="clearSearchBtn"
+            class="hidden absolute inset-y-0 right-0 items-center pr-3.5 text-slate-400 hover:text-slate-700 cursor-pointer"
+            aria-label="Bersihkan pencarian">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Baris Tombol Filter Kategori & Penghitung Hasil -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div id="categoryFilterGroup" class="flex flex-wrap items-center gap-2" role="group"
+            aria-label="Filter berdasarkan kategori">
+            <button type="button" data-category="Semua"
+              class="category-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"></button>
+            <button type="button" data-category="dts"
+              class="category-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"></button>
+            <button type="button" data-category="pribadi"
+              class="category-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"></button>
+            <button type="button" data-category="Alat/Tools"
+              class="category-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"></button>
+            <button type="button" data-category="Berita"
+              class="category-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer"></button>
+          </div>
+
+          <p id="resultCount" class="text-xs sm:text-sm text-slate-500 font-medium shrink-0">
+            Menampilkan 0 tautan
+          </p>
+        </div>
+      </section>
+
+      <!-- Grid Daftar Kartu Tautan -->
+      <section aria-label="Daftar tautan">
+        <div id="linksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Keadaan Kosong Ketika Tidak Ada Hasil -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+          <div class="mx-auto w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Tautan tidak ditemukan</h3>
+          <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+            Coba gunakan kata kunci lain, pilih kategori "Semua", atau tambahkan tautan baru milikmu sendiri.
+          </p>
+          <button type="button" id="resetFilterBtn"
+            class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <span>Tampilkan Semua Tautan</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-white/70 py-6 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div
+      class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+      <p>Hub Tautan — Semua tautan eksternal terbuka otomatis di tab baru.</p>
+      <p id="storageStatus">Penyimpanan: Lokal Browser</p>
+    </div>
+  </footer>
+
+  <!-- Logika Aplikasi JavaScript -->
   <script>
-    // -------------------------------------------------------------
-    // PENTING: Ganti nomor WA Anda di bawah ini!
-    // Format: Gunakan kode negara "62" tanpa tanda '+' atau angka '0' di depan.
-    // Contoh: 6281234567890
-    const nomorWA = "6285238932196"; 
-    const isiPesan = "I YES! Aku mau menikah sama kamu! 💍❤️";
-    // -------------------------------------------------------------
+    /**
+     * Kunci penyimpanan di localStorage browser.
+     */
+    const STORAGE_KEY = 'hub_tautan_nusantara_v1';
 
-    const btnYes = document.getElementById('btn-yes');
-    const btnNo = document.getElementById('btn-no');
-    const proposalContent = document.getElementById('proposal-content');
-    const successMessage = document.getElementById('success-message');
-    const btnContainer = document.getElementById('btn-container');
+    /**
+     * Data bawaan awal untuk berbagai kategori populer.
+     */
+    const DEFAULT_LINKS = [
+      {
+        id: 'default-1',
+        title: 'Company Profile',
+        url: 'https://dedi168.github.io/dts',
+        category: 'dts',
+        description: 'company profile',
+        isCustom: false
+      },
+      {
+        id: 'default-2',
+        title: 'Transaksi Harian',
+        url: 'https://dedi168.github.io/transaksi',
+        category: 'pribadi',
+        description: 'transaksi harian.',
+        isCustom: false
+      },
+      {
+        id: 'default-3',
+        title: 'Transaksi Harian',
+        url: 'https://dedi168.github.io/transaksi',
+        category: 'pribadi',
+        description: 'transaksi harian.',
+        isCustom: false
+      },
+      {
+        id: 'default-4',
+        title: 'Web Player',
+        url: 'https://dedi168.github.io/pemutar_media',
+        category: 'pribadi',
+        description: 'Media player',
+        isCustom: false
+      },
+      {
+        id: 'default-5',
+        title: 'struk kasir',
+        url: 'https://dedi168.github.io/struk_kasir',
+        category: 'Alat/Tools',
+        description: 'sruk kasir custom',
+        isCustom: false
+      }
+    ];
 
-    function moveNoButton() {
-      const containerRect = btnContainer.getBoundingClientRect();
-      const btnRect = btnNo.getBoundingClientRect();
+    /**
+     * Konfigurasi tampilan badge & ikon berdasarkan kategori.
+     */
+    const CATEGORY_META = {
+      'Semua': {
+        activeClass: 'bg-slate-900 text-white shadow-sm',
+        inactiveClass: 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'
+      },
+      'dts': {
+        badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+        iconBgClass: 'bg-blue-100 text-blue-600',
+        activeClass: 'bg-blue-600 text-white shadow-sm shadow-blue-600/20',
+        inactiveClass: 'bg-blue-50/80 text-blue-700 hover:bg-blue-100'
+      },
+      'pribadi': {
+        badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+        iconBgClass: 'bg-rose-100 text-rose-600',
+        activeClass: 'bg-rose-600 text-white shadow-sm shadow-rose-600/20',
+        inactiveClass: 'bg-rose-50/80 text-rose-700 hover:bg-rose-100'
+      },
+      'Alat/Tools': {
+        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+        iconBgClass: 'bg-amber-100 text-amber-700',
+        activeClass: 'bg-amber-600 text-white shadow-sm shadow-amber-600/20',
+        inactiveClass: 'bg-amber-50/80 text-amber-800 hover:bg-amber-100'
+      },
+      'Berita': {
+        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        iconBgClass: 'bg-emerald-100 text-emerald-600',
+        activeClass: 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20',
+        inactiveClass: 'bg-emerald-50/80 text-emerald-700 hover:bg-emerald-100'
+      }
+    };
 
-      btnNo.style.position = 'absolute';
+    // State aplikasi
+    let links = [];
+    let activeCategory = 'Semua';
+    let searchQuery = '';
+    let feedbackTimeout = null;
 
-      const maxX = containerRect.width - btnRect.width;
-      const maxY = containerRect.height - btnRect.height;
+    // Referensi elemen DOM
+    const dom = {
+      toggleAddFormBtn: document.getElementById('toggleAddFormBtn'),
+      cancelAddFormBtn: document.getElementById('cancelAddFormBtn'),
+      cancelAddFormBtnBottom: document.getElementById('cancelAddFormBtnBottom'),
+      addLinkSection: document.getElementById('addLinkSection'),
+      addLinkForm: document.getElementById('addLinkForm'),
+      linkTitle: document.getElementById('linkTitle'),
+      linkCategory: document.getElementById('linkCategory'),
+      linkUrl: document.getElementById('linkUrl'),
+      linkDescription: document.getElementById('linkDescription'),
+      searchInput: document.getElementById('searchInput'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      categoryFilterGroup: document.getElementById('categoryFilterGroup'),
+      resultCount: document.getElementById('resultCount'),
+      linksGrid: document.getElementById('linksGrid'),
+      emptyState: document.getElementById('emptyState'),
+      resetFilterBtn: document.getElementById('resetFilterBtn'),
+      resetDefaultBtn: document.getElementById('resetDefaultBtn'),
+      feedbackBanner: document.getElementById('feedbackBanner'),
+      feedbackIcon: document.getElementById('feedbackIcon'),
+      feedbackText: document.getElementById('feedbackText'),
+      closeFeedbackBtn: document.getElementById('closeFeedbackBtn'),
+      storageStatus: document.getElementById('storageStatus')
+    };
 
-      const randomX = Math.max(0, Math.floor(Math.random() * maxX));
-      const randomY = Math.max(-40, Math.floor(Math.random() * (maxY + 60)));
-
-      btnNo.style.left = `${randomX}px`;
-      btnNo.style.top = `${randomY}px`;
+    /**
+     * Mengamankan teks dari karakter HTML berbahaya saat dirender.
+     * @param {string} str
+     * @returns {string}
+     */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    btnNo.addEventListener('mouseover', moveNoButton);
-    btnNo.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      moveNoButton();
-    });
+    /**
+     * Menormalisasi dan memvalidasi URL agar aman digunakan sebagai href.
+     * @param {string} rawUrl
+     * @returns {string|null}
+     */
+    function normalizeAndValidateUrl(rawUrl) {
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return null;
 
-    btnYes.addEventListener('click', () => {
-      proposalContent.style.display = 'none';
-      successMessage.style.display = 'block';
+      const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 
-      confetti({
-        particleCount: 150,
-        spread: 80,
-        origin: { y: 0.6 }
+      try {
+        const parsed = new URL(withProtocol);
+        // Hanya izinkan protokol http dan https untuk mencegah javascript: atau data: URI
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+          return null;
+        }
+        // Pastikan hostname memiliki titik (misal: contoh.com)
+        if (!parsed.hostname || !parsed.hostname.includes('.')) {
+          return null;
+        }
+        return parsed.toString();
+      } catch {
+        return null;
+      }
+    }
+
+    /**
+     * Menampilkan pesan umpan balik ramah pengguna tanpa menggunakan alert().
+     * @param {'success'|'error'|'info'} type
+     * @param {string} message
+     */
+    function showFeedback(type, message) {
+      if (feedbackTimeout) {
+        clearTimeout(feedbackTimeout);
+      }
+
+      const styles = {
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+        error: 'bg-rose-50 border-rose-200 text-rose-800',
+        info: 'bg-indigo-50 border-indigo-200 text-indigo-800'
+      };
+
+      const icons = {
+        success: `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+        error: `<svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>`,
+        info: `<svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>`
+      };
+
+      dom.feedbackBanner.className = `rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 transition-all ${styles[type] || styles.info}`;
+      dom.feedbackIcon.innerHTML = icons[type] || icons.info;
+      dom.feedbackText.textContent = message;
+      dom.feedbackBanner.classList.remove('hidden');
+
+      feedbackTimeout = setTimeout(() => {
+        hideFeedback();
+      }, 4500);
+    }
+
+    /**
+     * Menyembunyikan banner pesan umpan balik.
+     */
+    function hideFeedback() {
+      dom.feedbackBanner.classList.add('hidden');
+    }
+
+    /**
+     * Mengembalikan ikon SVG sesuai kategori.
+     * @param {string} category
+     * @returns {string}
+     */
+    function getCategoryIcon(category) {
+      switch (category) {
+        case 'dts':
+          return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>`;
+        case 'pribadi':
+          return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"/></svg>`;
+        case 'Alat/Tools':
+          return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>`;
+        case 'Berita':
+          return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z"/></svg>`;
+        default:
+          return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>`;
+      }
+    }
+
+    /**
+     * Memuat daftar tautan dari localStorage dengan fallback ke DEFAULT_LINKS.
+     */
+    function loadLinks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          links = DEFAULT_LINKS.map(item => ({...item}));
+          saveLinks();
+          return;
+        }
+
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          throw new Error('Format data tidak valid');
+        }
+
+        // Sanitasi item saat dimuat
+        links = parsed
+          .filter(item => item && typeof item.title === 'string' && typeof item.url === 'string')
+          .map((item, idx) => ({
+            id: String(item.id || `item-${idx}-${Date.now()}`),
+            title: item.title.trim(),
+            url: normalizeAndValidateUrl(item.url) || 'https://example.com',
+            category: CATEGORY_META[item.category] && item.category !== 'Semua' ? item.category : 'Alat/Tools',
+            description: typeof item.description === 'string' ? item.description.trim() : '',
+            isCustom: Boolean(item.isCustom)
+          }));
+
+        if (links.length === 0) {
+          links = DEFAULT_LINKS.map(item => ({...item}));
+          saveLinks();
+        }
+      } catch (err) {
+        console.error('Gagal memuat tautan dari localStorage:', err);
+        links = DEFAULT_LINKS.map(item => ({...item}));
+        showFeedback('info', 'Memuat daftar tautan bawaan karena penyimpanan lokal belum tersedia atau rusak.');
+      }
+    }
+
+    /**
+     * Menyimpan daftar tautan saat ini ke localStorage.
+     */
+    function saveLinks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+        const customCount = links.filter(l => l.isCustom).length;
+        dom.storageStatus.textContent = customCount > 0
+          ? `Tersimpan lokal (${customCount} tautan buatanmu)`
+          : 'Penyimpanan: Lokal Browser';
+      } catch (err) {
+        console.error('Gagal menyimpan ke localStorage:', err);
+        showFeedback('error', 'Tidak dapat menyimpan perubahan ke browser (mode penyamaran atau penyimpanan penuh).');
+      }
+    }
+
+    /**
+     * Memperbarui tampilan tombol filter kategori sesuai kategori aktif.
+     */
+    function renderCategoryButtons() {
+      const buttons = dom.categoryFilterGroup.querySelectorAll('.category-btn');
+      buttons.forEach(btn => {
+        const cat = btn.dataset.category;
+        const meta = CATEGORY_META[cat] || CATEGORY_META['Semua'];
+        const count = cat === 'Semua'
+          ? links.length
+          : links.filter(item => item.category === cat).length;
+
+        btn.innerHTML = `<span>${escapeHTML(cat)}</span> <span class="ml-1 opacity-80 text-xs">(${count})</span>`;
+
+        const isActive = activeCategory === cat;
+        btn.className = `category-btn inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${isActive ? meta.activeClass : meta.inactiveClass
+          }`;
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    /**
+     * Menyaring tautan berdasarkan kategori dan kata kunci pencarian.
+     * @returns {Array}
+     */
+    function getFilteredLinks() {
+      const q = searchQuery.trim().toLowerCase();
+
+      return links.filter(item => {
+        const matchesCategory = activeCategory === 'Semua' || item.category === activeCategory;
+        if (!matchesCategory) return false;
+
+        if (!q) return true;
+
+        const haystack = `${item.title} ${item.description} ${item.category} ${item.url}`.toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    /**
+     * Merender kartu-kartu tautan ke dalam grid.
+     */
+    function renderLinks() {
+      renderCategoryButtons();
+
+      const filtered = getFilteredLinks();
+      const total = links.length;
+
+      // Perbarui teks jumlah tautan
+      if (filtered.length === total && !searchQuery.trim() && activeCategory === 'Semua') {
+        dom.resultCount.textContent = `Menampilkan ${filtered.length} tautan`;
+      } else {
+        dom.resultCount.textContent = `Menampilkan ${filtered.length} dari ${total} tautan`;
+      }
+
+      // Tampilkan empty state bila tidak ada yang cocok
+      if (filtered.length === 0) {
+        dom.linksGrid.innerHTML = '';
+        dom.emptyState.classList.remove('hidden');
+        return;
+      }
+
+      dom.emptyState.classList.add('hidden');
+
+      dom.linksGrid.innerHTML = filtered.map(item => {
+        const meta = CATEGORY_META[item.category] || CATEGORY_META['Alat/Tools'];
+        let hostname = item.url;
+        try {
+          hostname = new URL(item.url).hostname.replace(/^www\./, '');
+        } catch {
+          // biarkan apa adanya jika gagal parse
+        }
+
+        return `
+          <article class="group bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300 shadow-xs hover:shadow-md p-5 flex flex-col justify-between gap-4 transition-all duration-200">
+            <div>
+              <!-- Baris Atas: Ikon Kategori, Badge & Tombol Hapus (jika tautan buatan pengguna) -->
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl ${meta.iconBgClass} flex items-center justify-center shrink-0">
+                    ${getCategoryIcon(item.category)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${meta.badgeClass}">
+                        ${escapeHTML(item.category)}
+                      </span>
+                      ${item.isCustom ? `
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-600 border border-indigo-100">
+                          Milikmu
+                        </span>
+                      ` : ''}
+                    </div>
+                    <p class="text-xs text-slate-400 truncate mt-1" title="${escapeHTML(item.url)}">
+                      ${escapeHTML(hostname)}
+                    </p>
+                  </div>
+                </div>
+
+                ${item.isCustom ? `
+                  <button
+                    type="button"
+                    data-delete-id="${escapeHTML(item.id)}"
+                    title="Hapus tautan ini"
+                    aria-label="Hapus tautan ${escapeHTML(item.title)}"
+                    class="delete-link-btn p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0 cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                  </button>
+                ` : ''}
+              </div>
+
+              <!-- Judul & Deskripsi Singkat -->
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                ${escapeHTML(item.title)}
+              </h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed line-clamp-2">
+                ${escapeHTML(item.description || 'Kunjungi halaman website ini untuk informasi selengkapnya.')}
+              </p>
+            </div>
+
+            <!-- Baris Bawah: Tombol Buka di Tab Baru -->
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a
+                href="${escapeHTML(item.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 active:scale-[0.99] text-white text-sm font-semibold transition-colors"
+              >
+                <span>Buka di Tab Baru</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Mengatur visibilitas form tambah tautan.
+     * @param {boolean} forceOpen
+     */
+    function toggleAddForm(forceOpen = null) {
+      const isCurrentlyHidden = dom.addLinkSection.classList.contains('hidden');
+      const shouldOpen = forceOpen !== null ? forceOpen : isCurrentlyHidden;
+
+      if (shouldOpen) {
+        dom.addLinkSection.classList.remove('hidden');
+        dom.toggleAddFormBtn.setAttribute('aria-expanded', 'true');
+        dom.linkTitle.focus();
+      } else {
+        dom.addLinkSection.classList.add('hidden');
+        dom.toggleAddFormBtn.setAttribute('aria-expanded', 'false');
+        dom.addLinkForm.reset();
+      }
+    }
+
+    /**
+     * Mendaftarkan seluruh event listener aplikasi.
+     */
+    function bindEvents() {
+      // Buka / tutup form tambah tautan
+      dom.toggleAddFormBtn.addEventListener('click', () => toggleAddForm());
+      dom.cancelAddFormBtn.addEventListener('click', () => toggleAddForm(false));
+      dom.cancelAddFormBtnBottom.addEventListener('click', () => toggleAddForm(false));
+
+      // Tutup banner umpan balik
+      dom.closeFeedbackBtn.addEventListener('click', hideFeedback);
+
+      // Pencarian real-time
+      dom.searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        dom.clearSearchBtn.classList.toggle('hidden', !searchQuery.trim());
+        dom.clearSearchBtn.classList.toggle('flex', Boolean(searchQuery.trim()));
+        renderLinks();
       });
 
-      // Buka WA secara otomatis setelah jeda 2 detik
-      setTimeout(() => {
-        const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(isiPesan)}`;
-        window.location.href = urlWA;
-      }, 2000);
+      // Tombol bersihkan pencarian
+      dom.clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        dom.searchInput.value = '';
+        dom.clearSearchBtn.classList.add('hidden');
+        dom.clearSearchBtn.classList.remove('flex');
+        dom.searchInput.focus();
+        renderLinks();
+      });
+
+      // Filter kategori
+      dom.categoryFilterGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.category-btn');
+        if (!btn) return;
+        activeCategory = btn.dataset.category;
+        renderLinks();
+      });
+
+      // Reset filter dari empty state
+      dom.resetFilterBtn.addEventListener('click', () => {
+        activeCategory = 'Semua';
+        searchQuery = '';
+        dom.searchInput.value = '';
+        dom.clearSearchBtn.classList.add('hidden');
+        dom.clearSearchBtn.classList.remove('flex');
+        renderLinks();
+      });
+
+      // Reset tautan ke bawaan awal
+      dom.resetDefaultBtn.addEventListener('click', () => {
+        links = DEFAULT_LINKS.map(item => ({...item}));
+        activeCategory = 'Semua';
+        searchQuery = '';
+        dom.searchInput.value = '';
+        dom.clearSearchBtn.classList.add('hidden');
+        dom.clearSearchBtn.classList.remove('flex');
+        saveLinks();
+        renderLinks();
+        showFeedback('info', 'Daftar tautan telah dikembalikan ke setelan bawaan awal.');
+      });
+
+      // Submit form tambah tautan baru
+      dom.addLinkForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const title = dom.linkTitle.value.trim();
+        const category = dom.linkCategory.value;
+        const validUrl = normalizeAndValidateUrl(dom.linkUrl.value);
+        const description = dom.linkDescription.value.trim();
+
+        if (!title) {
+          showFeedback('error', 'Silakan isi judul tautan terlebih dahulu.');
+          dom.linkTitle.focus();
+          return;
+        }
+
+        if (!validUrl) {
+          showFeedback('error', 'Alamat URL tidak valid. Pastikan formatnya benar, misalnya: https://contoh.com');
+          dom.linkUrl.focus();
+          return;
+        }
+
+        if (!description) {
+          showFeedback('error', 'Silakan isi deskripsi singkat mengenai tautan ini.');
+          dom.linkDescription.focus();
+          return;
+        }
+
+        const newLink = {
+          id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          title,
+          url: validUrl,
+          category,
+          description,
+          isCustom: true
+        };
+
+        // Masukkan tautan baru di bagian paling atas agar mudah terlihat
+        links.unshift(newLink);
+        saveLinks();
+
+        // Pastikan kategori aktif menampilkan tautan yang baru ditambahkan
+        if (activeCategory !== 'Semua' && activeCategory !== category) {
+          activeCategory = 'Semua';
+        }
+
+        renderLinks();
+        toggleAddForm(false);
+        showFeedback('success', `Tautan "${title}" berhasil ditambahkan ke kategori ${category}.`);
+      });
+
+      // Delegasi event untuk menghapus tautan buatan pengguna
+      dom.linksGrid.addEventListener('click', (e) => {
+        const deleteBtn = e.target.closest('.delete-link-btn');
+        if (!deleteBtn) return;
+
+        const targetId = deleteBtn.dataset.deleteId;
+        const targetItem = links.find(item => item.id === targetId);
+        if (!targetItem) return;
+
+        links = links.filter(item => item.id !== targetId);
+        saveLinks();
+        renderLinks();
+        showFeedback('info', `Tautan "${targetItem.title}" telah dihapus.`);
+      });
+    }
+
+    // Inisialisasi aplikasi
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLinks();
+      bindEvents();
+      renderLinks();
     });
   </script>
-
 </body>
+
 </html>
