@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINARY SMART SYSTEM - Solusi Keamanan & Jaringan</title>
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        :root {
+            --primary-blue: #101E5D;
+            --accent-gold: #F57B2A;
+            --light-gold: #f4e8c1;
+            --bg-white: #ffffff;
+            --bg-light: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-gray: #666666;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-gold), var(--light-gold));
+            z-index: 1200;
+            transition: width 0.1s linear;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            background-color: var(--primary-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(16, 30, 93, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            transition: padding 0.3s ease;
+        }
+
+        header.scrolled .navbar {
+            padding: 0.6rem 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--bg-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            color: var(--accent-gold);
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: var(--bg-white);
+            text-decoration: none;
+            font-weight: 500;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(15, 43, 72, 0.9), rgba(0, 0, 0, 0.8)),
+                url('assets/back1.png') center/cover no-repeat;
+            background-attachment: fixed;
+            color: var(--bg-white);
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.5));
+            animation: floatLogo 3.5s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+            animation: heroFadeUp 0.8s ease-out both;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: heroFadeUp 0.8s ease-out 0.15s both;
+        }
+
+        .hero .btn-gold {
+            animation: heroFadeUp 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.25s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #F57B2A;
+            color: var(--bg-white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(245, 123, 42, 0.35);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* --- SCROLL REVEAL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .reveal.reveal-left {
+            transform: translateX(-28px);
+        }
+
+        .reveal.reveal-right {
+            transform: translateX(28px);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin: 0.5rem auto 0;
+            transition: width 0.35s ease;
+        }
+
+        section:hover .section-title::after {
+            width: 90px;
+        }
+
+        /* --- PROFIL & LAYANAN --- */
+        #profil ul li {
+            margin-bottom: 0.6rem;
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        #profil ul li:hover {
+            transform: translateX(6px);
+            color: var(--text-dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-white);
+            border: 1px solid #e0e0e0;
+            border-top: 4px solid var(--accent-gold);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 24px rgba(16, 30, 93, 0.12);
+        }
+
+        .card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            list-style-position: inside;
+            color: var(--text-gray);
+        }
+
+        .card ul li {
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .card:hover ul li {
+            transform: translateX(3px);
+        }
+
+        /* --- GALERI --- */
+        .bg-light {
+            background-color: var(--bg-light);
+            max-width: 100%;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background-color: var(--primary-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease, opacity 0.35s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+            opacity: 0.85;
+        }
+
+        .gallery-caption {
+            padding: 0.8rem;
+            background-color: var(--primary-blue);
+            color: var(--bg-white);
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 2px solid var(--accent-gold);
+            transition: color 0.25s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            color: var(--light-gold);
+        }
+
+        /* --- KONTAK & FORM --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background-color: var(--primary-blue);
+            color: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent-gold);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-info:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(16, 30, 93, 0.18);
+        }
+
+        .contact-info h3 {
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.2rem;
+            transition: transform 0.2s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(4px);
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--light-gold);
+        }
+
+        .order-form {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .order-form:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.13);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(245, 123, 42, 0.18);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--bg-white);
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 3px solid var(--accent-gold);
+        }
+
+        /* --- RESPONSIVE & REDUCED MOTION --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero {
+                background-attachment: scroll;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- NAVBAR WITH LOGO -->
+    <header id="mainHeader">
+        <div class="navbar">
+            <a href="#" class="logo-container">
+                <img src="Logo.png" alt="BINARY SMART SYSTEM Logo" class="logo-img">
+                <div class="logo-text">
+                    BINARY SMART
+                    <span>SYSTEM</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#pemesanan">Pemesanan</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <img src="Logo.png" alt="Logo BINARY SMART SYSTEM" class="hero-logo">
+        <h1>Solusi Integrasi Keamanan & Jaringan</h1>
+        <p>Spesialis instalasi CCTV, jaringan komputer, dan access door untuk hunian, villa, sekolah, dan toko ritel
+            skala kecil-menengah.</p>
+        <a href="#pemesanan" class="btn-gold">Pesan Layanan Sekarang</a>
+    </div>
+
+    <!-- PROFIL SECTION -->
+    <section id="profil" class="reveal">
+        <h2 class="section-title">Profil Perusahaan</h2>
+        <p class="section-subtitle">Mengenal BINARY SMART SYSTEM</p>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 24px; color: var(--text-gray);">
+            BINARY SMART SYSTEM merupakan mitra solusi teknis yang menyediakan layanan pengadaan, instalasi, serta
+            pemeliharaan sistem keamanan terintegrasi dan infrastruktur jaringan komputer bagi pelaku usaha maupun
+            institusi. Kami membantu menjaga kelangsungan operasional, perlindungan aset, dan keandalan konektivitas
+            melalui implementasi yang terstruktur, standar pengerjaan yang rapi, serta dukungan teknis yang dapat
+            diandalkan. Dengan pendekatan yang efisien dan berorientasi pada keberlanjutan sistem, kami hadir untuk
+            mendukung kebutuhan infrastruktur bisnis Anda secara jangka panjang.
+        </p>
+        <ul style="max-width: 800px; margin: 0 auto; color: var(--text-gray);">
+            <li class="reveal"><strong>Perencanaan & Survei Terukur:</strong> Penyesuaian spesifikasi dan tata letak
+                perangkat
+                berdasarkan kondisi lapangan serta kebutuhan operasional.</li>
+            <li class="reveal"><strong>Standar Pengerjaan Rapi & Terstruktur:</strong> Penataan kabel dan instalasi
+                perangkat yang
+                tertib guna memudahkan pemeliharaan serta pengembangan sistem.</li>
+            <li class="reveal"><strong>Dukungan Teknis & Garansi:</strong> Komitmen pendampingan, perawatan berkala, dan
+                kejelasan
+                jaminan untuk menjaga stabilitas sistem bisnis Anda.</li>
+        </ul>
+    </section>
+
+    <!-- LAYANAN SECTION -->
+    <section id="layanan" class="reveal">
+        <h2 class="section-title">Layanan Utama</h2>
+        <p class="section-subtitle">Solusi teknis yang disesuaikan dengan kebutuhan Anda</p>
+        <div class="services-grid">
+            <div class="card reveal">
+                <h3>Instalasi CCTV</h3>
+                <ul>
+                    <li>IP Camera & Analog HD</li>
+                    <li>Set up Remote Monitoring Smartphone</li>
+                    <li>Perbaikan & Perawatan Berkala</li>
+                </ul>
+            </div>
+            <div class="card reveal">
+                <h3>Jaringan Komputer</h3>
+                <ul>
+                    <li>Penarikan Kabel LAN</li>
+                    <li>Pemasangan Wi-Fi Access Point</li>
+                    <li>Penataan Kabel</li>
+                </ul>
+            </div>
+            <div class="card reveal">
+                <h3>Access Door</h3>
+                <ul>
+                    <li>Access Door Fingerprint/RFID/Pin</li>
+                    <li>Sistem Akses Privat & Mesin Absensi</li>
+                    <li>Pemasangan Kunci Pintu Elektronik</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI SECTION -->
+    <div class="bg-light">
+        <section id="galeri" class="gallery-container reveal">
+            <h2 class="section-title">Galeri Pengerjaan</h2>
+            <p class="section-subtitle">Dokumentasi hasil pemasangan dan standar kerapihan kami</p>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="assets/cctv1.jpeg?auto=format&fit=crop&w=500&q=80" alt="Instalasi CCTV">
+                    <div class="gallery-caption">Instalasi Kamera Pengawas (CCTV) Outdoor</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="assets/cctv2.jpeg?auto=format&fit=crop&w=500&q=80" alt="Instalasi CCTV">
+                    <div class="gallery-caption">Instalasi Kamera Pengawas (CCTV) Indoor</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="assets/Monitor.webp?auto=format&fit=crop&w=500&q=80" alt="Instalasi monitorCCTV">
+                    <div class="gallery-caption">Instalasi Monitor CCTV</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="assets/kabel1.png?auto=format&fit=crop&w=500&q=80" alt="Instalasi Jaringan">
+                    <div class="gallery-caption">Manajemen & Penataan Kabel LAN</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="assets/access.jpg?auto=format&fit=crop&w=500&q=80" alt="Access Door">
+                    <div class="gallery-caption">Sistem Akses Kontrol Pintu</div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="assets/listrik1.jpg?auto=format&fit=crop&w=500&q=80" alt="Access Door">
+                    <div class="gallery-caption">Pemasangan mcb box, rcbo dan pilot lamp </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- KONTAK & FORM PEMESANAN -->
+    <section id="pemesanan" class="reveal">
+        <h2 class="section-title">Form Pemesanan</h2>
+        <p class="section-subtitle">Konsultasikan kebutuhan Anda langsung via WhatsApp</p>
+
+        <div class="contact-wrapper">
+            <div class="contact-info reveal reveal-left">
+                <h3>Kontak Kami</h3>
+                <div class="contact-item">
+                    <strong>WhatsApp:</strong>
+                    +62 851 5859 3379
+                </div>
+                <div class="contact-item">
+                    <strong>Email:</strong>
+                    dsuardana61@gmail.com
+                </div>
+                <div class="contact-item">
+                    <strong>Alamat:</strong>
+                    Sangketan, Kabupaten Tabanan, Bali
+                </div>
+                <div class="contact-item">
+                    <strong>Target Pasar / Area:</strong>
+                    Perumahan, Villa, Toko Ritel, Sekolah, & Hunian Pribadi.
+                </div>
+            </div>
+
+            <div class="order-form reveal reveal-right">
+                <form id="waForm">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kategori">Kategori Properti</label>
+                        <select id="kategori" required>
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="Hunian Pribadi / Perumahan">Hunian Pribadi / Perumahan</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Toko Ritel">Toko Ritel</option>
+                            <option value="Sekolah">Sekolah</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="layanan_pilih">Layanan yang Dibutuhkan</label>
+                        <select id="layanan_pilih" required>
+                            <option value="">-- Pilih Layanan --</option>
+                            <option value="Instalasi CCTV">Instalasi CCTV</option>
+                            <option value="Jaringan Komputer & Wi-Fi">Jaringan Komputer & Wi-Fi</option>
+                            <option value="Access Door / Akses Kontrol">Access Door / Akses Kontrol</option>
+                            <option value="Paket Kombinasi">Paket Kombinasi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="catatan">Detail Kebutuhan / Catatan</label>
+                        <textarea id="catatan" rows="4"
+                            placeholder="Jelaskan jumlah titik lokasi atau detail kebutuhan Anda"></textarea>
+                    </div>
+                    <button type="submit" class="btn-gold" style="width: 100%;">Kirim via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Binary Smart System. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Scroll progress bar & navbar shadow saat di-scroll
+        const scrollProgress = document.getElementById('scrollProgress');
+        const mainHeader = document.getElementById('mainHeader');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        function handleScrollEffects() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+            if (scrollProgress) {
+                scrollProgress.style.width = `${progress}%`;
+            }
+
+            if (mainHeader) {
+                mainHeader.classList.toggle('scrolled', scrollTop > 30);
+            }
+
+            // Highlight menu aktif sesuai posisi scroll
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 130;
+                if (scrollTop >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${currentSection}`);
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollEffects, { passive: true });
+        handleScrollEffects();
+
+        // Animasi muncul bertahap (stagger) saat elemen masuk viewport
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const parent = entry.target.parentElement;
+                    if (parent) {
+                        const siblings = Array.from(parent.querySelectorAll(':scope > .reveal'));
+                        const index = siblings.indexOf(entry.target);
+                        if (index > 0) {
+                            entry.target.style.transitionDelay = `${Math.min(index * 90, 360)}ms`;
+                        }
+                    }
+
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Sistem pengiriman form ke WhatsApp (tidak diubah)
+        document.getElementById('waForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Mengambil nilai input
+            const nama = document.getElementById('nama').value;
+            const kategori = document.getElementById('kategori').value;
+            const layanan = document.getElementById('layanan_pilih').value;
+            const catatan = document.getElementById('catatan').value;
+
+            // Nomor tujuan WA
+            const noHp = '+6285158593379';
+
+            // Format Pesan WhatsApp
+            let pesan = `Halo *BINARY SMART SYSTEM*, saya ingin memesan / berkonsultasi mengenai jasa Anda:%0A%0A`;
+            pesan += `*Nama:* ${nama}%0A`;
+            pesan += `*Kategori Properti:* ${kategori}%0A`;
+            pesan += `*Layanan:* ${layanan}%0A`;
+            if (catatan) {
+                pesan += `*Catatan/Kebutuhan:* ${catatan}%0A`;
+            }
+
+            // Membuka URL WhatsApp
+            const url = `https://wa.me/${noHp}?text=${pesan}`;
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+
+</html>
